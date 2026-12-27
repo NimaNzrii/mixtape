@@ -2,7 +2,7 @@ let offline=false
 import * as T from './node_modules/three/build/three.module.js'
 const S=new T.Scene(),V=(...v)=>new T.Vector3(...v),R=new T.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true}),C=new T.OrthographicCamera(-2.35,2.35,2,-2,.1,50)
 R.setSize(1080,920);C.position.set(0,4.7,10);C.lookAt(0,1.05,0)
-const ink=0x21162f,hair=0x39263e,mint=0x65ffce,rose=0xff468a,skin=0xffd5bd,white=0xfff9fe,navy=0x353156,gray=0xb3abc6
+const ink=0x21162f,hair=0x2b2130,mint=0x65ffce,rose=0xff468a,skin=0xffd5bd,white=0xfff9fe,navy=0x353156,gray=0xb3abc6
 function bone(p,x=0,y=0,z=0){let a=new T.Bone();p.add(a);a.position.set(x,y,z);return a}
 function mesh(p,g,c,x=0,y=0,z=0,line=.009){
  let a=new T.Mesh(g,new T.ShaderMaterial({uniforms:{col:{value:new T.Color(c)}},vertexShader:'varying vec3 n;void main(){n=normalMatrix*normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:`uniform vec3 col;varying vec3 n;void main(){vec3 N=normalize(n);float d=dot(N,vec3(-.55,.65,.53));vec3 k=d<-.22?vec3(.48,.33,.52):d<.22?vec3(.87,.64,.76):vec3(1.);
@@ -44,17 +44,15 @@ for(let s of [-1,1]){
  wire(e,ink,.014,[-s*.119,.027,.04],[0,.11,.04],[s*.105,.086,.04],[s*.165,.121,.04])
  wire(head,hair,.014,[s*.09,.109,.44],[s*.21,.143,.4],[s*.32,.113,.34])
  let lens=bone(head,s*.213,-.106,.478);lens.rotation.y=s*.32
- let ring=mesh(lens,new T.TorusGeometry(.194,.014,10,64),0x241733,0,0,0,0);ring.scale.y=.866
+ let ring=mesh(lens,new T.TorusGeometry(.194,.014,10,64),0xd8343f,0,0,0,0);ring.scale.y=.866
  wire(lens,white,.005,[s*.144,.11,.014],[s*.17,.083,.014],[s*.186,.05,.014])
- wire(head,ink,.015,[s*.39,-.056,.43],[s*.474,-.037,.26],[s*.48,-.02,0])
+ wire(head,0xd8343f,.015,[s*.39,-.056,.43],[s*.474,-.037,.26],[s*.48,-.02,0])
  for(let i=0;i<3;i++)wire(head,0xf38b8c,.005,[s*(.22+i*.024),-.294,.39-i*.014],[s*(.23+i*.024),-.259,.39-i*.014])
  oval(head,skin,s*.455,-.136,0,.071,.11,.065)
  for(let i=0;i<3;i++){
  let x=s*(.4+i*.045)
  form(head,i==1?0x50344c:hair,[[-.47+i*.06,.001,.001,x+s*.065,.18],[-.19,.049,.072,x+s*.048,.24-i*.1],[.14,.074,.1,x,.28-i*.09],[.43,.09,.11,x*.79,.19],[.62,.001,.001,x*.27,.07]],.005)}
- let cup=bone(head,s*.47,-.456,-.09);cup.rotation.y=s*.62
- oval(cup,ink,0,0,0,.217,.234,.123);oval(cup,gray,0,0,.056,.186,.203,.114)
- mesh(cup,new T.TorusGeometry(.128,.012,10,48),mint,0,0,.146,0);oval(cup,navy,0,0,.152,.108,.108,.021,0)
+
 }
 wire(head,ink,.013,[-.04,-.081,.536],[0,-.069,.538],[.04,-.081,.536])
 mouth=oval(head,0x843453,0,-.357,.397,.065,.028,.009,0)
@@ -66,14 +64,20 @@ for(let i=-4;i<=4;i++){
 }
 wire(head,hair,.019,[0,.64,0],[.13,.804,0],[.27,.815,0],[.31,.731,0],[.22,.663,0])
 let body=bone(S)
-form(body,gray,[[-1.59,.31,.215],[-1.48,.46,.29],[-1.38,.42,.26],[-1.24,.461,.283],[-.93,.386,.246],[-.56,.45,.295],[-.21,.563,.315],[0,.539,.262],[.15,.297,.18],[.16,.01,.01]])
+// headphones rest on the collarbone, inside the open jacket
+for(const s of [-1,1]){
+ let cup=bone(body,s*.36,.02,.24);cup.rotation.set(1.2,0,s*.34)
+ oval(cup,ink,0,0,0,.217,.234,.123);oval(cup,0xd8d2e4,0,0,.056,.186,.203,.114)
+ mesh(cup,new T.TorusGeometry(.128,.012,10,48),mint,0,0,.146,0);oval(cup,navy,0,0,.152,.108,.108,.021,0)
+}
+form(body,0xefe8f7,[[-1.59,.31,.215],[-1.48,.46,.29],[-1.38,.42,.26],[-1.24,.461,.283],[-.93,.386,.246],[-.56,.45,.295],[-.21,.563,.315],[0,.539,.262],[.15,.297,.18],[.16,.01,.01]])
 for(let s of [-1,1]){
  let leg=bone(S),upper=bone(S),lower=bone(S),hand=bone(S)
  arms.push({s,leg,upper,lower,hand})
  form(leg,navy,[[-2.37,.07,.07],[-2.21,.095,.102],[-1.59,.144,.154],[-1.27,.118,.128],[-1.09,.149,.143],[-.39,.23,.217],[0,.225,.21],[.16,.01,.01]])
  oval(leg,white,0,-2.29,.061,.14,.196,.195)
- form(upper,gray,[[-.91,.01,.01],[-.87,.137,.14],[-.8,.181,.17],[-.71,.161,.156],[-.6,.19,.18],[-.39,.178,.19],[-.17,.23,.237],[0,.226,.217],[.139,.163,.15],[.19,.01,.01]])
- form(lower,gray,[[-.76,.11,.1],[-.68,.17,.159],[-.57,.156,.148],[-.48,.184,.165],[-.19,.193,.18],[0,.162,.17],[.107,.11,.11],[.14,.001,.001]])
+ form(upper,0xe6def0,[[-.91,.01,.01],[-.87,.137,.14],[-.8,.181,.17],[-.71,.161,.156],[-.6,.19,.18],[-.39,.178,.19],[-.17,.23,.237],[0,.226,.217],[.139,.163,.15],[.19,.01,.01]])
+ form(lower,0xe6def0,[[-.76,.11,.1],[-.68,.17,.159],[-.57,.156,.148],[-.48,.184,.165],[-.19,.193,.18],[0,.162,.17],[.107,.11,.11],[.14,.001,.001]])
  for(let j=0;j<3;j++)oval(lower,j==1?mint:navy,0,-.727-j*.048,0,.144,.063,.145,.004)
  oval(hand,skin,0,.089,.093,.149,.083,.194)
  for(let i=-2;i<=2;i++){let thumb=i==-2;let f=oval(hand,skin,s*i*.073,.046,thumb?.16:.304-Math.abs(i)*.029,thumb?.048:.036,.044,thumb?.136:.154-i*.011,.004);f.rotation.y=s*i*(thumb?.42:.134)}
